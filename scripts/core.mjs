@@ -47,7 +47,6 @@ export function findVR(actor) {
     throw new Error('VR must be a remaining-points pool, not a damage tally.');
   const max = integer(tracker.max, 'VR maximum'),
     value = integer(tracker.value, 'Current VR');
-  if (value > max) throw new Error('Current VR exceeds its maximum. Correct the tracker first.');
   return { key, tracker, max, value, path: `${TRACKERS}.${key}` };
 }
 export function readPools(actor) {
@@ -67,7 +66,6 @@ export function route(pools, kind, amount, policy = 'hp', bypass = false) {
   integer(hpMax, 'Maximum HP', 1);
   integer(vr, 'Current VR');
   integer(vrMax, 'Maximum VR');
-  if (vr > vrMax) throw new Error('Current VR exceeds its maximum.');
   if (!Object.hasOwn(POLICIES, policy)) throw new Error('Unknown healing policy.');
   let remaining = amount;
   const healHP = () => {
@@ -76,7 +74,7 @@ export function route(pools, kind, amount, policy = 'hp', bypass = false) {
     remaining -= n;
   };
   const healVR = () => {
-    const n = Math.min(remaining, vrMax - vr);
+    const n = Math.min(remaining, Math.max(0, vrMax - vr));
     vr += n;
     remaining -= n;
   };
@@ -133,6 +131,8 @@ export function detectLevels(actor) {
   return found;
 }
 export function setupUpdate(actor, { key = '', maximum, current }) {
+  if (globalThis.game?.modules?.get?.('gga-buff-effect-assistant')?.api?.hasTemporaryVR?.(actor))
+    throw new Error('Pause temporary VR effects before changing VR setup.');
   maximum = integer(maximum, 'Maximum VR');
   current = integer(current, 'Current VR');
   if (current > maximum) throw new Error('Current VR cannot exceed maximum VR.');

@@ -1,5 +1,9 @@
 # GGA Vitality Reserve
 
+## 0.1.7 (Beta)
+
+Supports temporary Vitality Reserve changes from Buff & Effect Assistant. Excess reserve remains spendable when a temporary maximum drops. This beta uses the existing Foundry update channel. Back up the world before updating.
+
 ## Release 0.1.5
 
 Package files inside a `gga-vitality-reserve/` folder matching the module ID. This avoids a versioned installation folder when manually extracting the release ZIP. The build verifies the archive paths, embedded manifest ID, and file contents. No GURPS 4e rules or runtime behaviour changes.
