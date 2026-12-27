@@ -3,6 +3,7 @@ import { installRequests, request } from './service.mjs';
 import { installAdapter } from './adapter.mjs';
 import { installUI, open, setup, report } from './ui.mjs';
 Hooks.once('init', () => {
+  game.modules.get(ID).api = Object.freeze({ temporaryMaximum: true });
   game.settings.register(ID, 'enabled', {
     name: 'Enable Vitality Reserve',
     hint: 'Route supported damage and healing through linked VR trackers. Manual sheet corrections remain direct edits.',
@@ -37,6 +38,7 @@ Hooks.once('ready', () => {
     installRequests();
     installUI();
     game.modules.get(ID).api = Object.freeze({
+      temporaryMaximum: true,
       open,
       setup,
       hasVR: (actor) => !!findVR(actor),
